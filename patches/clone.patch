@@ -1,0 +1,15 @@
+diff --git a/pkg/scheduler/util/priority_queue.go b/pkg/scheduler/util/priority_queue.go
+index d89afec737a0c99274393375e39d6dea5e85b930..22a47ea30ccc94dac0e325a24907d5230dcbe1c1 100644
+--- a/pkg/scheduler/util/priority_queue.go
++++ b/pkg/scheduler/util/priority_queue.go
+@@ -76,7 +76,9 @@ func (q *PriorityQueue) Reheapify() {
+ }
+ 
+ func (q *PriorityQueue) Clone() *PriorityQueue {
+-	items := make([]interface{}, len(q.queue.items), cap(q.queue.items))
++	// Keep room for growth without inheriting a drained queue's peak capacity.
++	n := len(q.queue.items)
++	items := make([]interface{}, n, min(cap(q.queue.items), 2*n))
+ 	copy(items, q.queue.items)
+ 
+ 	newPq := &PriorityQueue{
