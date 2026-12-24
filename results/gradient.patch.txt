@@ -1,0 +1,10 @@
+BenchmarkHyperNodeGradientFnPerformance 	       1	4989049959 ns/op	2645995496 B/op	29863409 allocs/op
+BenchmarkHyperNodeGradientFnPerformance 	       1	4749336375 ns/op	2645972088 B/op	29861568 allocs/op
+BenchmarkHyperNodeGradientFnPerformance 	       1	4362664958 ns/op	2646097528 B/op	29865287 allocs/op
+BenchmarkHyperNodeGradientFnPerformance 	       1	4972895333 ns/op	2645857376 B/op	29857765 allocs/op
+BenchmarkHyperNodeGradientFnPerformance 	       1	4975852209 ns/op	2646012608 B/op	29862743 allocs/op
+BenchmarkHyperNodeGradientFnPerformance 	       1	4905020542 ns/op	2646095960 B/op	29864777 allocs/op
+BenchmarkHyperNodeGradientFnPerformance 	       1	4371173625 ns/op	2646031952 B/op	29864110 allocs/op
+BenchmarkHyperNodeGradientFnPerformance 	       1	4424533500 ns/op	2646767944 B/op	29873343 allocs/op
+BenchmarkHyperNodeGradientFnPerformance 	       1	4753626334 ns/op	2646775936 B/op	29872424 allocs/op
+BenchmarkHyperNodeGradientFnPerformance 	       1	4593834709 ns/op	2645877872 B/op	29857167 allocs/op
