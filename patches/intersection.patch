@@ -1,0 +1,16 @@
+diff --git a/pkg/util/cpuset/cpuset.go b/pkg/util/cpuset/cpuset.go
+index e2ae3723467ee431ffbe055a055041cf2f8a2df7..d5902120850e848682b8de86b5334d39b3e05e8a 100644
+--- a/pkg/util/cpuset/cpuset.go
++++ b/pkg/util/cpuset/cpuset.go
+@@ -198,7 +198,10 @@ func (s CPUSet) UnionAll(s2 []CPUSet) CPUSet {
+ // Intersection returns a new CPUSet that contains the elements
+ // that are present in both this CPUSet and the supplied CPUSet, without mutating either source CPUSet.
+ func (s CPUSet) Intersection(s2 CPUSet) CPUSet {
+-	return s.Filter(func(cpu int) bool { return s2.Contains(cpu) })
++	if s.Size() > s2.Size() {
++		s, s2 = s2, s
++	}
++	return s.Filter(s2.Contains)
+ }
+ 
+ // Difference returns a new CPUSet that contains the elements that
