@@ -1,0 +1,18 @@
+               │ results/numa.base.txt │       results/numa.patch.txt       │
+               │        sec/op         │   sec/op     vs base               │
+Filter_CPUBind            53.89µ ±  5%   50.52µ ± 4%  -6.27% (p=0.007 n=10)
+Score_CPUBind             14.91µ ± 20%   13.95µ ± 4%  -6.43% (p=0.029 n=10)
+geomean                   28.35µ         26.55µ       -6.35%
+
+               │ results/numa.base.txt │       results/numa.patch.txt        │
+               │         B/op          │     B/op      vs base               │
+Filter_CPUBind            49.67Ki ± 0%   49.67Ki ± 0%       ~ (p=0.135 n=10)
+Score_CPUBind             15.25Ki ± 0%   15.25Ki ± 0%       ~ (p=0.474 n=10)
+geomean                   27.52Ki        27.52Ki       +0.00%
+
+               │ results/numa.base.txt │       results/numa.patch.txt        │
+               │       allocs/op       │ allocs/op   vs base                 │
+Filter_CPUBind              462.0 ± 0%   462.0 ± 0%       ~ (p=1.000 n=10) ¹
+Score_CPUBind               112.0 ± 0%   112.0 ± 0%       ~ (p=1.000 n=10) ¹
+geomean                     227.5        227.5       +0.00%
+¹ all samples are equal
