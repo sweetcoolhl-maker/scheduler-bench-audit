@@ -1,0 +1,7 @@
+project,case,live_or_receiver,capacity_or_argument,calls,avoidable_slots_or_checks
+volcano,gradient,10,16,5150,0
+volcano,gradient,100,143,1,0
+volcano,selective,1,1,3,0
+koordinator,filter,8,0,5,40
+koordinator,filter,16,8,5,40
+koordinator,score,16,0,1,16
