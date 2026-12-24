@@ -1,0 +1,41 @@
+diff --git a/pkg/scheduler/actions/allocate/allocate.go b/pkg/scheduler/actions/allocate/allocate.go
+index 9037e0753fe14568798859499e32cdf4bfffc6d6..e0c0030e8a975f8248aba190cb82f489d3ece64d 100644
+--- a/pkg/scheduler/actions/allocate/allocate.go
++++ b/pkg/scheduler/actions/allocate/allocate.go
+@@ -921,13 +921,13 @@ func invalidateSubJobNomination(subJob *api.SubJobInfo, subJobWorksheet *SubJobW
+ 	if subJobWorksheet == nil {
+ 		return
+ 	}
+-	preview := subJobWorksheet.tasks.Clone()
+-	for !preview.Empty() {
+-		task := preview.Pop().(*api.TaskInfo)
++	// Clearing all nominations does not require priority order.
++	subJobWorksheet.tasks.ForEach(func(item interface{}) {
++		task := item.(*api.TaskInfo)
+ 		if task.Pod != nil && task.Pod.Status.NominatedNodeName != "" {
+ 			task.Pod.Status.NominatedNodeName = ""
+ 		}
+-	}
++	})
+ }
+ 
+ func (alloc *Action) allocateResourcesForTasks(subJob *api.SubJobInfo, tasks *util.PriorityQueue, hyperNode string) *framework.Statement {
+diff --git a/pkg/scheduler/util/priority_queue.go b/pkg/scheduler/util/priority_queue.go
+index d89afec737a0c99274393375e39d6dea5e85b930..a3b510bd759879af0a1a05bcd9b8394b027e6d24 100644
+--- a/pkg/scheduler/util/priority_queue.go
++++ b/pkg/scheduler/util/priority_queue.go
+@@ -60,6 +60,14 @@ func (q *PriorityQueue) Pop() interface{} {
+ 	return heap.Pop(&q.queue)
+ }
+ 
++// ForEach visits every live item in unspecified order. The callback must
++// not modify the queue or change the relative priority of its items.
++func (q *PriorityQueue) ForEach(visit func(interface{})) {
++	for _, item := range q.queue.items {
++		visit(item)
++	}
++}
++
+ // Empty check if queue is empty
+ func (q *PriorityQueue) Empty() bool {
+ 	return q.queue.Len() == 0
