@@ -1,0 +1,11 @@
+                               │ results/gradient.base.txt │  results/gradient.patch.txt  │
+                               │          sec/op           │   sec/op    vs base          │
+HyperNodeGradientFnPerformance                  4.460 ± 6%   4.751 ± 8%  ~ (p=0.105 n=10)
+
+                               │ results/gradient.base.txt │   results/gradient.patch.txt   │
+                               │           B/op            │     B/op      vs base          │
+HyperNodeGradientFnPerformance                2.464Gi ± 0%   2.464Gi ± 0%  ~ (p=0.063 n=10)
+
+                               │ results/gradient.base.txt │  results/gradient.patch.txt   │
+                               │         allocs/op         │  allocs/op   vs base          │
+HyperNodeGradientFnPerformance                 29.87M ± 0%   29.86M ± 0%  ~ (p=0.123 n=10)
